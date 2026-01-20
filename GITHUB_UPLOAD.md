@@ -12,7 +12,7 @@ If this is your assignment repository, you should push here:
 ### Step 1: Configure Git (if not already done)
 ```bash
 git config user.name "Linh Truong"
-git config user.email "linh@alumni.harvard.edu"
+git config user.email "linhbackup@gmail.com"
 ```
 
 ### Step 2: Commit your changes
@@ -40,7 +40,7 @@ If you want to upload to GitHub instead:
 ### Step 2: Configure Git (if not already done)
 ```bash
 git config user.name "Linh Truong"
-git config user.email "linh@alumni.harvard.edu"
+git config user.email "linhbackup@gmail.com"
 ```
 
 ### Step 3: Change Remote to GitHub
@@ -49,10 +49,10 @@ git config user.email "linh@alumni.harvard.edu"
 git remote remove origin
 
 # Add GitHub remote (replace with your GitHub repo URL)
-git remote add origin https://github.com/YOUR_USERNAME/safestreets-time-off.git
+git remote add origin https://github.com/linhqtruong/Time-Off-Management-System.git
 
 # Or use SSH
-git remote add origin git@github.com:YOUR_USERNAME/safestreets-time-off.git
+git remote add origin git@github.com:linhqtruong/Time-Off-Management-System.git
 ```
 
 ### Step 4: Commit and Push
@@ -70,7 +70,7 @@ You can push to both CodeSubmit and GitHub:
 
 ```bash
 # Keep CodeSubmit as origin
-git remote add github https://github.com/YOUR_USERNAME/safestreets-time-off.git
+git remote add github https://github.com/linhqtruong/Time-Off-Management-System.git
 
 # Push to CodeSubmit
 git push origin master
@@ -100,7 +100,7 @@ This is correct - these should not be in version control.
 **For CodeSubmit (current setup):**
 ```bash
 git config user.name "Linh Truong"
-git config user.email "linh@alumni.harvard.edu"
+git config user.email "linhbackup@gmail.com"
 git add .
 git commit -m "Complete SafeStreets Time Off Management System"
 git push origin master
@@ -110,8 +110,8 @@ git push origin master
 ```bash
 # Create repo on GitHub first, then:
 git config user.name "Linh Truong"
-git config user.email "linh@alumni.harvard.edu"
-git remote set-url origin https://github.com/YOUR_USERNAME/safestreets-time-off.git
+git config user.email "linhbackup@gmail.com"
+git remote set-url origin https://github.com/linhqtruong/Time-Off-Management-System.git
 git add .
 git commit -m "Complete SafeStreets Time Off Management System"
 git push -u origin master
