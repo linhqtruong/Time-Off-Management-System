@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Off Management System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login/Register Page -->
+        <div id="auth-page" class="page active">
+            <div class="auth-container">
+                <h1>Time Off Management System</h1>
+                
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="showLoginForm()">Login</button>
+                    <button class="tab-btn" onclick="showRegisterForm()">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <h2>Login</h2>
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <div id="login-error" class="error-message"></div>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form">
+                    <h2>Register</h2>
+                    <div class="form-group">
+                        <label for="register-firstname">First Name</label>
+                        <input type="text" id="register-firstname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-lastname">Last Name</label>
+                        <input type="text" id="register-lastname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-role">Role</label>
+                        <select id="register-role">
+                            <option value="employee">Employee</option>
+                            <option value="manager">Manager</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <div id="register-error" class="error-message"></div>
+                    <div id="register-success" class="success-message"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page">
+            <nav class="navbar">
+                <div class="nav-brand">Time Off Management</div>
+                <div class="nav-user">
+                    <span id="user-name"></span>
+                    <button class="btn btn-small" onclick="logout()">Logout</button>
+                </div>
+            </nav>
+
+            <div class="container">
+                <!-- Employee Dashboard -->
+                <div id="employee-dashboard">
+                    <div class="dashboard-header">
+                        <h1>My Dashboard</h1>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Annual Leave</h3>
+                            <div class="stat-value" id="annual-leave-balance">--</div>
+                            <div class="stat-label">days remaining</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Sick Leave</h3>
+                            <div class="stat-value" id="sick-leave-balance">--</div>
+                            <div class="stat-label">days remaining</div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>Request Time Off</h2>
+                        <form id="request-form" class="request-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="leave-type">Leave Type</label>
+                                    <select id="leave-type" required>
+                                        <option value="annual">Annual Leave</option>
+                                        <option value="sick">Sick Leave</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="start-date">Start Date</label>
+                                    <input type="date" id="start-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="end-date">End Date</label>
+                                    <input type="date" id="end-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="days">Number of Days</label>
+                                    <input type="number" id="days" min="1" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="reason">Reason (optional)</label>
+                                <textarea id="reason" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Request</button>
+                            <div id="request-error" class="error-message"></div>
+                            <div id="request-success" class="success-message"></div>
+                        </form>
+                    </div>
+
+                    <div class="section">
+                        <h2>My Requests</h2>
+                        <div id="my-requests-list" class="requests-list"></div>
+                    </div>
+                </div>
+
+                <!-- Manager Dashboard -->
+                <div id="manager-dashboard">
+                    <div class="dashboard-header">
+                        <h1>Manager Dashboard</h1>
+                    </div>
+
+                    <div class="section">
+                        <h2>Pending Requests</h2>
+                        <div id="pending-requests-list" class="requests-list"></div>
+                    </div>
+
+                    <div class="section">
+                        <h2>All Requests</h2>
+                        <div id="all-requests-list" class="requests-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
